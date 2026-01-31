@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bllho4pvjkrrb"]
+
+[ext_resource type="Shader" uid="uid://b6dtsbk5j7aow" path="res://slime.gdshader" id="1_pq8q7"]
+[ext_resource type="Texture2D" uid="uid://x2e52t2s7k0t" path="res://resources/textures/bubble.png" id="2_pyidc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_pyidc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vvh5c"]
+render_priority = 0
+shader = ExtResource("1_pq8q7")
+shader_parameter/transmission_amount = 0.8
+shader_parameter/transmission_roughness = 0.05
+shader_parameter/edge_density = 0.65
+shader_parameter/sss_strength = 0.7
+shader_parameter/sss_depth = 2.0
+shader_parameter/fresnel_power = 1.25
+shader_parameter/fresnel_boost = 1.75
+shader_parameter/rim_power = 5.0
+shader_parameter/rim_boost = 0.68
+shader_parameter/rim_color = Color(0.9, 1, 0.8, 1)
+shader_parameter/color_edge = Color(0, 0.6, 0.2, 1)
+shader_parameter/color_core = Color(0.47, 0.8, 0.1, 1)
+shader_parameter/color_boost = 1.0
+shader_parameter/main_texture = ExtResource("2_pyidc")
+shader_parameter/main_texture_scale = Vector2(3, 3)
+shader_parameter/main_texture_panning_speed = Vector2(0.005, 0.001)
+shader_parameter/main_texture_displacement_amount = 5.0
+shader_parameter/sub_texture = ExtResource("2_pyidc")
+shader_parameter/sub_texture_scale = Vector2(9, 9)
+shader_parameter/sub_texture_panning_speed = Vector2(-0.01, 0.005)
+shader_parameter/sub_texture_displacement_amount = 2.5
+
+[sub_resource type="TorusMesh" id="TorusMesh_pyidc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyidc"]
+albedo_color = Color(0.66743076, 0.8232569, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_28aoi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnlp7"]
+albedo_color = Color(0.42350912, 0.39755002, 0.3038584, 1)
+metallic = 0.63
+metallic_specular = 0.09
+
+[node name="Root" type="Node3D" unique_id=1356747435]
+
+[node name="Sphere" type="MeshInstance3D" parent="." unique_id=1424955716]
+mesh = SubResource("SphereMesh_pyidc")
+surface_material_override/0 = SubResource("ShaderMaterial_vvh5c")
+
+[node name="Innerd" type="MeshInstance3D" parent="Sphere" unique_id=113325938]
+transform = Transform3D(0.24309404, 0, 0, 0, 0.20224333, 0, 0, 0, 0.26302028, 0, 0, 0)
+mesh = SubResource("TorusMesh_pyidc")
+surface_material_override/0 = SubResource("StandardMaterial3D_pyidc")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=90051372]
+transform = Transform3D(5.3720737, 0, 0, 0, 1, 0, 0, 0, 5.3720737, 0, -0.54568636, 0)
+mesh = SubResource("PlaneMesh_28aoi")
+surface_material_override/0 = SubResource("StandardMaterial3D_jnlp7")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1445352071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5307205, -1.0285683)
+light_energy = 2.395
+light_indirect_energy = 3.171
+light_volumetric_fog_energy = 8.96
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1328567032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11459708, 2.598455)
+light_energy = 2.395
+light_indirect_energy = 3.171
+light_volumetric_fog_energy = 8.96
