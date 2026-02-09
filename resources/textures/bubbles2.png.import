@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x2e52t2s7k0t"
-path.s3tc="res://.godot/imported/bubble.png-9e6f50a2cc0b15fa9a4d728423cbf576.s3tc.ctex"
+uid="uid://cog8wgmftuvfm"
+path.s3tc="res://.godot/imported/bubbles2.png-98973d9fae02b384bc7cc59dc0749d2e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://resources/textures/bubble.png"
-dest_files=["res://.godot/imported/bubble.png-9e6f50a2cc0b15fa9a4d728423cbf576.s3tc.ctex"]
+source_file="res://resources/textures/bubbles2.png"
+dest_files=["res://.godot/imported/bubbles2.png-98973d9fae02b384bc7cc59dc0749d2e.s3tc.ctex"]
 
 [params]
 

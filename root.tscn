@@ -1,34 +1,43 @@
 [gd_scene format=3 uid="uid://bllho4pvjkrrb"]
 
 [ext_resource type="Shader" uid="uid://b6dtsbk5j7aow" path="res://slime.gdshader" id="1_pq8q7"]
-[ext_resource type="Texture2D" uid="uid://x2e52t2s7k0t" path="res://resources/textures/bubble.png" id="2_pyidc"]
+[ext_resource type="Texture2D" uid="uid://wynyrubhr64n" path="res://resources/textures/bubbles1.png" id="2_vvh5c"]
+[ext_resource type="Texture2D" uid="uid://cog8wgmftuvfm" path="res://resources/textures/bubbles2.png" id="3_28aoi"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_pyidc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vvh5c"]
 render_priority = 0
 shader = ExtResource("1_pq8q7")
-shader_parameter/transmission_amount = 0.8
+shader_parameter/transmission_amount = 0.9
 shader_parameter/transmission_roughness = 0.05
-shader_parameter/edge_density = 0.65
+shader_parameter/edge_density = 0.76
 shader_parameter/sss_strength = 0.7
 shader_parameter/sss_depth = 2.0
 shader_parameter/fresnel_power = 1.25
 shader_parameter/fresnel_boost = 1.75
-shader_parameter/rim_power = 5.0
-shader_parameter/rim_boost = 0.68
-shader_parameter/rim_color = Color(0.9, 1, 0.8, 1)
-shader_parameter/color_edge = Color(0, 0.6, 0.2, 1)
-shader_parameter/color_core = Color(0.47, 0.8, 0.1, 1)
+shader_parameter/rim_power = 7.5
+shader_parameter/rim_boost = 1.35
+shader_parameter/rim_color = Color(0.85, 1, 0.9, 1)
+shader_parameter/color_edge = Color(0, 0.42, 0.24, 1)
+shader_parameter/color_core = Color(0, 0.83, 0.25, 1)
 shader_parameter/color_boost = 1.0
-shader_parameter/main_texture = ExtResource("2_pyidc")
-shader_parameter/main_texture_scale = Vector2(3, 3)
-shader_parameter/main_texture_panning_speed = Vector2(0.005, 0.001)
-shader_parameter/main_texture_displacement_amount = 5.0
-shader_parameter/sub_texture = ExtResource("2_pyidc")
-shader_parameter/sub_texture_scale = Vector2(9, 9)
-shader_parameter/sub_texture_panning_speed = Vector2(-0.01, 0.005)
-shader_parameter/sub_texture_displacement_amount = 2.5
+shader_parameter/main_texture = ExtResource("2_vvh5c")
+shader_parameter/main_texture_scale = Vector2(2.4, 2.3)
+shader_parameter/main_texture_panning_speed = Vector2(0.05, -0.08)
+shader_parameter/main_texture_displacement_amount = 0.80000001192096
+shader_parameter/main_texture_phase = 0.345
+shader_parameter/sub_texture = ExtResource("3_28aoi")
+shader_parameter/sub_texture_scale = Vector2(2, 2)
+shader_parameter/sub_texture_panning_speed = Vector2(-0.05, -0.08)
+shader_parameter/sub_texture_displacement_amount = 1.0000000149012
+shader_parameter/sub_texture_phase = 0.789
+shader_parameter/subsub_texture = ExtResource("3_28aoi")
+shader_parameter/subsub_texture_scale = Vector2(2.8, 2.8)
+shader_parameter/subsub_texture_panning_speed = Vector2(-0.06, -0.08)
+shader_parameter/subsub_texture_displacement_amount = 1.20000001788144
+shader_parameter/subsub_texture_phase = 2.358
+shader_parameter/pattern_gamma = 3.9
 
 [sub_resource type="TorusMesh" id="TorusMesh_pyidc"]
 
@@ -60,12 +69,16 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jnlp7")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1445352071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5307205, -1.0285683)
+visible = false
 light_energy = 2.395
 light_indirect_energy = 3.171
 light_volumetric_fog_energy = 8.96
+light_size = 0.09
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1328567032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11459708, 2.598455)
+visible = false
 light_energy = 2.395
 light_indirect_energy = 3.171
 light_volumetric_fog_energy = 8.96
+light_size = 0.146
